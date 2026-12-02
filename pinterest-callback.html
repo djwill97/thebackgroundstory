@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pinterest connected – The Background Story Pin Publisher</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#0d0d0d;color:#eee;font-family:Georgia,serif;padding:24px}
+  .card{max-width:560px;width:100%;border:1px solid #3a3020;border-radius:10px;padding:32px;background:#151515}
+  h1{color:#d4af37;font-weight:normal;font-size:1.6rem;margin:0 0 12px}
+  p{line-height:1.6;color:#ccc}
+  code{display:block;word-break:break-all;background:#000;border:1px solid #333;border-radius:6px;
+       padding:14px;margin:16px 0;font-size:.95rem;color:#fff}
+  button{background:#d4af37;color:#111;border:0;border-radius:6px;padding:10px 18px;font-size:1rem;cursor:pointer}
+  .err{color:#ff8a80}
+  a{color:#d4af37}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="h">Pinterest connected</h1>
+  <p id="msg">Copy this one-time code back into The Background Story Pin Publisher to finish signing in. It expires in a few minutes.</p>
+  <code id="code">…</code>
+  <button id="copy">Copy code</button>
+  <p style="margin-top:24px;font-size:.85rem">
+    <a href="/pinterest-privacy.html">Pin Publisher privacy policy</a> · <a href="/">thebackgroundstory.com</a>
+  </p>
+</div>
+<script>
+  var q = new URLSearchParams(location.search), code = q.get("code"), err = q.get("error");
+  var el = document.getElementById("code");
+  if (code) { el.textContent = code; }
+  else {
+    document.getElementById("h").textContent = "Pinterest not connected";
+    document.getElementById("msg").innerHTML = '<span class="err">' +
+      (err ? "Pinterest said: " + err.replace(/[<>&]/g, "") : "No code was received.") +
+      "</span> Start the sign-in again from the Pin Publisher.";
+    el.style.display = "none"; document.getElementById("copy").style.display = "none";
+  }
+  document.getElementById("copy").onclick = function () {
+    navigator.clipboard.writeText(code).then(function () {
+      document.getElementById("copy").textContent = "Copied";
+    });
+  };
+</script>
+</body>
+</html>
